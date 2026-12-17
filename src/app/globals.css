@@ -1,0 +1,96 @@
+/* ── Tailwind CSS v4 설정 ── */
+@import "tailwindcss";
+
+/* 클래스 기반 다크모드 */
+@variant dark (&:where(.dark, .dark *));
+
+/* 커스텀 테마 색상 */
+@theme {
+  --color-stock-bg: #1a1a2e;
+  --color-stock-card: #0d2137;
+  --color-stock-border: #0f3460;
+  --color-stock-cyan: #61dafb;
+  --color-stock-green: #64ffda;
+  --color-stock-red: #e94560;
+  --color-stock-muted: #8892b0;
+  --color-stock-light: #ccd6f6;
+}
+
+/* 로딩 스켈레톤 효과 */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ========================================
+   실시간 종목 전광판
+======================================== */
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* 가격 상승 반짝임 */
+@keyframes price-flash-up {
+  0% {
+    background-color: rgba(34, 197, 94, 0.3);
+    box-shadow: 0 0 16px rgba(34, 197, 94, 0.35);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* 가격 하락 반짝임 */
+@keyframes price-flash-down {
+  0% {
+    background-color: rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.price-flash-up {
+  animation: price-flash-up 0.8s ease-out;
+}
+
+.price-flash-down {
+  animation: price-flash-down 0.8s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ticker-track,
+  .price-flash-up,
+  .price-flash-down {
+    animation: none;
+  }
+}
